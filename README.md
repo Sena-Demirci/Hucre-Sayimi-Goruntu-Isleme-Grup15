@@ -10,11 +10,11 @@
 ![Dataset](https://img.shields.io/badge/Dataset-BCCD%20(MIT)-2ea44f)
 ![Ders](https://img.shields.io/badge/Ders-G%C3%B6r%C3%BCnt%C3%BC%20%C4%B0%C5%9Fleme%20%C2%B7%20Konu%205-8E3B8A)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KULLANICI_ADI/REPO_ADI/blob/main/ImageProcessing_HucreSayimi.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Sena-Demirci/Hucre-Sayimi-Goruntu-Isleme-Grup15/blob/main/ImageProcessing_HucreSayimi.ipynb)
 
 </div>
 
-<p align="center"><img src="cikti/ornekler_M2.png" width="95%" alt="M2 yöntemi: hücre merkezleri ve referans kutuları"></p>
+<p align="center"><img src="ornekler_M2.png" width="95%" alt="M2 yöntemi: hücre merkezleri ve referans kutuları"></p>
 <p align="center"><sub>M2 (Otsu + Watershed) çıktısı: beyaz kutu = referans · nokta = tahmin (🔴 alyuvar · 🔵 akyuvar · 🟢 trombosit)</sub></p>
 
 ---
@@ -38,7 +38,7 @@ flowchart LR
     D --> E["<b>Modül 4</b><br/>Raporlama<br/>CSV · grafik · numaralı görsel"]
 ```
 
-<p align="center"><img src="cikti/modul_adimlari.png" width="95%" alt="Modül adımları"></p>
+<p align="center"><img src="modul_adimlari.png" width="95%" alt="Modül adımları"></p>
 <p align="center"><sub>Bir görüntü üzerinde adım adım: orijinal → S kanalı → Black Top-Hat → eşikleme → morfoloji → CCA ve ayrıştırma → akyuvar çekirdek denetimi</sub></p>
 
 ### Karşılaştırılan yöntemler
@@ -67,12 +67,12 @@ Parametreler **Taguchi L9** ile (81 yerine 9 deney) yalnızca eğitim bölümün
 | M7 Cellpose + klasik süzgeç | 2,986 | 0,643 | 0,637 | +7,40 | 3,815 |
 | M6 Cellpose | 3,028 | 0,648 | 0,640 | +7,67 | 3,832 |
 
-<p align="center"><img src="cikti/karsilastirma_grafik.png" width="95%" alt="Yöntem karşılaştırma grafiği"></p>
+<p align="center"><img src="karsilastirma_grafik.png" width="95%" alt="Yöntem karşılaştırma grafiği"></p>
 <p align="center"><sub>Yöntemlerin sınıf bazlı sayım hatası (MAE) ve tespit başarısı (F1)</sub></p>
 
 ### 🎯 Gerçek ve tahmin edilen sayı (M2, test)
 
-<p align="center"><img src="gorseller/gercek_vs_tahmin.png" width="95%" alt="Gerçek ve tahmin sayı dağılımı"></p>
+<p align="center"><img src="gercek_vs_tahmin.png" width="95%" alt="Gerçek ve tahmin sayı dağılımı"></p>
 <p align="center"><sub>Noktalar kesikli çizgiye ne kadar yakınsa sayım o kadar doğru. Akyuvar neredeyse mükemmel; alyuvar dağınık (eksik etiketler, yapışık hücreler); trombosit zayıf.</sub></p>
 
 ### 🔑 Öne çıkanlar
@@ -85,7 +85,7 @@ Parametreler **Taguchi L9** ile (81 yerine 9 deney) yalnızca eğitim bölümün
 
 ## 🖼️ Örnek çıktılar
 
-<p align="center"><img src="cikti/ornekler_M2.png" width="95%" alt="Başarılı ve başarısız örnekler"></p>
+<p align="center"><img src="ornekler_M2.png" width="95%" alt="Başarılı ve başarısız örnekler"></p>
 <p align="center"><sub>Üst sıra: sayının tuttuğu örnekler (00319, 00407, 00137) · Alt sıra: başarısız örnekler (00303, 00375, 00327)</sub></p>
 
 > Beyaz kutu: referans · nokta: tahmin (🔴 alyuvar, 🔵 akyuvar, 🟢 trombosit).
@@ -105,19 +105,15 @@ Parametreler **Taguchi L9** ile (81 yerine 9 deney) yalnızca eğitim bölümün
 ```text
 ├── README.md
 ├── ImageProcessing_HucreSayimi.ipynb   # Tüm kod ve kayıtlı çıktılar
-├── cikti/                              # Üretilen sonuçlar (cikti.zip'in içindekiler)
-│   ├── yontem_karsilastirma.csv
-│   ├── hucre_raporu_M2.csv             # Her hücre: merkez, alan, çap, sınıf
-│   ├── goruntu_ozeti_M2.csv
-│   ├── taguchi_sonuclari.json
-│   ├── parametreler.json
-│   └── *.png                           # Grafikler ve örnek görseller
-├── gorseller/
-│   └── gercek_vs_tahmin.png            # Gerçek-tahmin dağılımı (not defteri çıktısından)
-└── rapor/
-    ├── Sonuc_ve_Yorum.docx
-    ├── Literatur_Arastirmasi_ve_Yontem_Plani.docx
-    └── Sunum.pptx
+├── yontem_karsilastirma.csv            # Yöntem karşılaştırma tablosu
+├── hucre_raporu_M2.csv                 # Her hücre: merkez, alan, çap, sınıf
+├── goruntu_ozeti_M2.csv                # Görüntü başına sayımlar
+├── taguchi_sonuclari.json              # Taguchi L9 sonuçları
+├── parametreler.json                   # Seçilen parametreler
+├── modul_adimlari.png                  # Modül adımları
+├── karsilastirma_grafik.png            # Yöntem karşılaştırma grafiği
+├── ornekler_M2.png                     # Başarılı / başarısız örnekler
+└── gercek_vs_tahmin.png                # Gerçek-tahmin dağılımı
 ```
 
 ## 🔄 Literatür planından sapmalar
